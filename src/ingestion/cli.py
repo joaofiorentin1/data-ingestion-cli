@@ -65,7 +65,7 @@ def run(
             status="success",
         )
 
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - CLI boundary, reported to the user
         result = IngestionResult(
             source=source,
             records_extracted=0,
@@ -123,7 +123,7 @@ def status(
             table.add_row("ibge", f"State {row[0]}: {row[1]} municipalities")
 
         console.print(table)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - CLI boundary, reported to the user
         console.print(f"[red]Could not connect to database: {exc}[/red]")
 
 
