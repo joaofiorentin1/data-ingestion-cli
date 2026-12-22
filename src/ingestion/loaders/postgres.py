@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS ibge_population (
 
 
 class PostgresLoader:
-    def __init__(self, database_url: str = None):
+    def __init__(self, database_url: str | None = None):
         url = database_url or settings.database_url
         self._engine = create_engine(url)
         self._ensure_tables()

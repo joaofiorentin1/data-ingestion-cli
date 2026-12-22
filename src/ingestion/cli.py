@@ -29,9 +29,9 @@ AVAILABLE_SOURCES = {
 @app.command()
 def run(
     source: str = typer.Option(..., "--source", "-s", help="Source to ingest (weather, ibge)"),
-    city: Optional[str] = typer.Option(None, "--city", "-c", help="City name (for weather source)"),
-    state: Optional[str] = typer.Option("SC", "--state", help="State code BR (for ibge source)"),
-    database_url: Optional[str] = typer.Option(None, "--db", envvar="DATABASE_URL"),
+    city: str | None = typer.Option(None, "--city", "-c", help="City name (for weather source)"),
+    state: str | None = typer.Option("SC", "--state", help="State code BR (for ibge source)"),
+    database_url: str | None = typer.Option(None, "--db", envvar="DATABASE_URL"),
 ) -> None:
     """Run an ingestion pipeline for a given source."""
     if source not in AVAILABLE_SOURCES:
@@ -98,7 +98,7 @@ def list_sources() -> None:
 
 @app.command()
 def status(
-    database_url: Optional[str] = typer.Option(None, "--db", envvar="DATABASE_URL"),
+    database_url: str | None = typer.Option(None, "--db", envvar="DATABASE_URL"),
 ) -> None:
     """Show last ingestion status from the database."""
     try:
