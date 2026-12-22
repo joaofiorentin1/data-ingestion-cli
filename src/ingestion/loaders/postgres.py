@@ -1,15 +1,12 @@
 """
 PostgreSQL Loader using SQLAlchemy.
 """
-from datetime import datetime
-from typing import Any
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 
 from ingestion.config import settings
-from ingestion.models.schemas import IBGEPopulation, IngestionResult, WeatherData
-
+from ingestion.models.schemas import IBGEPopulation, WeatherData
 
 CREATE_WEATHER_TABLE = """
 CREATE TABLE IF NOT EXISTS weather_data (
@@ -41,7 +38,7 @@ CREATE TABLE IF NOT EXISTS ibge_population (
 
 
 class PostgresLoader:
-    def __init__(self, database_url: str = None):
+    def __init__(self, database_url: str | None = None):
         url = database_url or settings.database_url
         self._engine = create_engine(url)
         self._ensure_tables()

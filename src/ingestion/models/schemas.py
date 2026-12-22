@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+
 from pydantic import BaseModel, Field
 
 
@@ -8,10 +8,10 @@ class WeatherData(BaseModel):
     latitude: float
     longitude: float
     temperature_celsius: float
-    humidity_percent: Optional[float] = None
-    wind_speed_kmh: Optional[float] = None
-    precipitation_mm: Optional[float] = None
-    weather_code: Optional[int] = None
+    humidity_percent: float | None = None
+    wind_speed_kmh: float | None = None
+    precipitation_mm: float | None = None
+    weather_code: int | None = None
     collected_at: datetime = Field(default_factory=datetime.utcnow)
 
 
@@ -31,7 +31,7 @@ class IngestionResult(BaseModel):
     started_at: datetime
     finished_at: datetime
     status: str
-    error: Optional[str] = None
+    error: str | None = None
 
     @property
     def duration_seconds(self) -> float:

@@ -1,8 +1,7 @@
 """
 data-ingestion-cli — main CLI entrypoint
 """
-from datetime import datetime
-from typing import Optional
+from datetime import UTC, datetime
 
 import typer
 from rich.console import Console
@@ -29,16 +28,16 @@ AVAILABLE_SOURCES = {
 @app.command()
 def run(
     source: str = typer.Option(..., "--source", "-s", help="Source to ingest (weather, ibge)"),
-    city: Optional[str] = typer.Option(None, "--city", "-c", help="City name (for weather source)"),
-    state: Optional[str] = typer.Option("SC", "--state", help="State code BR (for ibge source)"),
-    database_url: Optional[str] = typer.Option(None, "--db", envvar="DATABASE_URL"),
+    city: str | None = typer.Option(None, "--city", "-c", help="City name (for weather source)"),
+    state: str | None = typer.Option("SC", "--state", help="State code BR (for ibge source)"),
+    database_url: str | None = typer.Option(None, "--db", envvar="DATABASE_URL"),
 ) -> None:
     """Run an ingestion pipeline for a given source."""
     if source not in AVAILABLE_SOURCES:
         console.print(f"[red]Unknown source: '{source}'. Run 'ingest list' to see available sources.[/red]")
         raise typer.Exit(1)
 
-    started_at = datetime.utcnow()
+    started_at = datetime.now(UTC)
     console.print(f"[bold cyan]Starting ingestion:[/bold cyan] {source}")
 
     try:
@@ -62,17 +61,17 @@ def run(
             records_extracted=len(records),
             records_loaded=loaded,
             started_at=started_at,
-            finished_at=datetime.utcnow(),
+            finished_at=datetime.now(UTC),
             status="success",
         )
 
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - CLI boundary, reported to the user
         result = IngestionResult(
             source=source,
             records_extracted=0,
             records_loaded=0,
             started_at=started_at,
-            finished_at=datetime.utcnow(),
+            finished_at=datetime.now(UTC),
             status="error",
             error=str(exc),
         )
@@ -98,11 +97,12 @@ def list_sources() -> None:
 
 @app.command()
 def status(
-    database_url: Optional[str] = typer.Option(None, "--db", envvar="DATABASE_URL"),
+    database_url: str | None = typer.Option(None, "--db", envvar="DATABASE_URL"),
 ) -> None:
     """Show last ingestion status from the database."""
     try:
         from sqlalchemy import create_engine, text
+
         from ingestion.config import settings
         engine = create_engine(database_url or settings.database_url)
         with engine.connect() as conn:
@@ -123,7 +123,7 @@ def status(
             table.add_row("ibge", f"State {row[0]}: {row[1]} municipalities")
 
         console.print(table)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - CLI boundary, reported to the user
         console.print(f"[red]Could not connect to database: {exc}[/red]")
 
 
