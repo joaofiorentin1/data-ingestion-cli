@@ -2,7 +2,6 @@
 data-ingestion-cli — main CLI entrypoint
 """
 from datetime import datetime
-from typing import Optional
 
 import typer
 from rich.console import Console
