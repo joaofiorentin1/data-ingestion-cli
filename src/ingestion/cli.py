@@ -1,7 +1,7 @@
 """
 data-ingestion-cli — main CLI entrypoint
 """
-from datetime import datetime
+from datetime import UTC, datetime
 
 import typer
 from rich.console import Console
@@ -37,7 +37,7 @@ def run(
         console.print(f"[red]Unknown source: '{source}'. Run 'ingest list' to see available sources.[/red]")
         raise typer.Exit(1)
 
-    started_at = datetime.utcnow()
+    started_at = datetime.now(UTC)
     console.print(f"[bold cyan]Starting ingestion:[/bold cyan] {source}")
 
     try:
@@ -61,7 +61,7 @@ def run(
             records_extracted=len(records),
             records_loaded=loaded,
             started_at=started_at,
-            finished_at=datetime.utcnow(),
+            finished_at=datetime.now(UTC),
             status="success",
         )
 
@@ -71,7 +71,7 @@ def run(
             records_extracted=0,
             records_loaded=0,
             started_at=started_at,
-            finished_at=datetime.utcnow(),
+            finished_at=datetime.now(UTC),
             status="error",
             error=str(exc),
         )
