@@ -12,7 +12,7 @@ Ferramenta CLI em Python para ingerir dados de APIs públicas no PostgreSQL. Con
 ## Instalação
 
 ```bash
-git clone https://github.com/your-username/data-ingestion-cli
+git clone https://github.com/joaofiorentin1/data-ingestion-cli
 cd data-ingestion-cli
 pip install -e .
 ```
