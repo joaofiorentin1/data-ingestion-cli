@@ -103,6 +103,7 @@ def status(
     """Show last ingestion status from the database."""
     try:
         from sqlalchemy import create_engine, text
+
         from ingestion.config import settings
         engine = create_engine(database_url or settings.database_url)
         with engine.connect() as conn:

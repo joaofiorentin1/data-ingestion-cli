@@ -4,6 +4,7 @@ API docs: https://open-meteo.com/en/docs
 No API key required.
 """
 import httpx
+
 from ingestion.extractors.base import BaseExtractor
 from ingestion.models.schemas import WeatherData
 

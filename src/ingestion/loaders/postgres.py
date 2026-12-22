@@ -10,7 +10,6 @@ from sqlalchemy.orm import Session
 from ingestion.config import settings
 from ingestion.models.schemas import IBGEPopulation, IngestionResult, WeatherData
 
-
 CREATE_WEATHER_TABLE = """
 CREATE TABLE IF NOT EXISTS weather_data (
     id                  SERIAL PRIMARY KEY,

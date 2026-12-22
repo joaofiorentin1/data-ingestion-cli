@@ -4,6 +4,7 @@ Uses IBGE open API to fetch Brazilian municipality population data.
 API docs: https://servicodados.ibge.gov.br/api/docs
 """
 import httpx
+
 from ingestion.extractors.base import BaseExtractor
 from ingestion.models.schemas import IBGEPopulation
 
