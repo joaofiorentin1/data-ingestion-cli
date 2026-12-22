@@ -1,15 +1,15 @@
 # data-ingestion-cli
 
-Python CLI tool for ingesting data from public APIs into PostgreSQL. Built with clean architecture: extractor → transformer → loader.
+Ferramenta CLI em Python para ingerir dados de APIs públicas no PostgreSQL. Construída com arquitetura limpa: extractor → transformer → loader.
 
-## Features
+## Funcionalidades
 
-- Fetch current weather data for any Brazilian city (Open-Meteo API — no key needed)
-- Fetch Brazilian municipality population data (IBGE API — no key needed)
-- Extensible: add new sources by implementing `BaseExtractor`
-- CI with GitHub Actions (lint + tests on every push)
+- Busca o clima atual de qualquer cidade brasileira (API Open-Meteo — sem chave)
+- Busca dados de população dos municípios brasileiros (API do IBGE — sem chave)
+- Extensível: adicione novas fontes implementando `BaseExtractor`
+- CI com GitHub Actions (lint + testes a cada push)
 
-## Installation
+## Instalação
 
 ```bash
 git clone https://github.com/your-username/data-ingestion-cli
@@ -17,9 +17,9 @@ cd data-ingestion-cli
 pip install -e .
 ```
 
-## Usage
+## Uso
 
-### List available sources
+### Listar as fontes disponíveis
 
 ```bash
 ingest list
@@ -34,61 +34,61 @@ ingest list
 └──────────┴──────────────────────────────────────────────────────┘
 ```
 
-### Ingest weather data
+### Ingerir dados de clima
 
 ```bash
-# Uses DATABASE_URL from environment
+# Usa o DATABASE_URL do ambiente
 export DATABASE_URL="postgresql://user:pass@localhost:5432/db"
 ingest run --source weather --city "Florianopolis"
 ingest run --source weather --city "São Paulo"
 ```
 
-### Ingest IBGE population
+### Ingerir população do IBGE
 
 ```bash
 ingest run --source ibge --state SC
 ingest run --source ibge --state SP
 ```
 
-### Check status
+### Verificar o status
 
 ```bash
 ingest status
 ```
 
-## Adding a New Source
+## Adicionando uma nova fonte
 
-1. Create `src/ingestion/extractors/your_source.py` extending `BaseExtractor`
-2. Add a Pydantic model in `src/ingestion/models/schemas.py`
-3. Add a loader method in `src/ingestion/loaders/postgres.py`
-4. Register the source in `src/ingestion/cli.py`
+1. Crie `src/ingestion/extractors/your_source.py` estendendo `BaseExtractor`
+2. Adicione um modelo Pydantic em `src/ingestion/models/schemas.py`
+3. Adicione um método de carga em `src/ingestion/loaders/postgres.py`
+4. Registre a fonte em `src/ingestion/cli.py`
 
 ```python
 class MyExtractor(BaseExtractor):
     source_name = "my_source"
 
     def extract(self, **kwargs) -> list[MyModel]:
-        # fetch and return data
+        # busca e retorna os dados
         ...
 ```
 
-## Project Structure
+## Estrutura do projeto
 
 ```
 src/ingestion/
 ├── cli.py                    # Typer CLI (run, list, status)
-├── config.py                 # Settings via pydantic-settings
+├── config.py                 # Configurações via pydantic-settings
 ├── extractors/
-│   ├── base.py               # Abstract base class
-│   ├── weather.py            # Open-Meteo extractor
-│   └── ibge.py               # IBGE extractor
+│   ├── base.py               # Classe base abstrata
+│   ├── weather.py            # Extractor do Open-Meteo
+│   └── ibge.py               # Extractor do IBGE
 ├── loaders/
-│   └── postgres.py           # SQLAlchemy loader
+│   └── postgres.py           # Loader com SQLAlchemy
 └── models/
-    └── schemas.py            # Pydantic models
+    └── schemas.py            # Modelos Pydantic
 ```
 
-## Running Tests
+## Executando os testes
 
 ```bash
 pip install -e ".[dev]"
